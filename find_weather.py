@@ -80,7 +80,7 @@ class WeatherForecast(BaseModel):
 # AI Agent
 # -----------------------------
 weather_agent = Agent(
-    model="groq:llama-3.1-8b-instant",
+    model="gpt-4o-mini",
     model_settings=ModelSettings(temperature=temperature),
     output_type=str,
     system_prompt=(
