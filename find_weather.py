@@ -89,11 +89,11 @@ with st.sidebar:
 
     if st.button("🧹 Clear chat"):
 
-    st.session_state.messages = []
-    st.session_state.weather_context = []
-    st.session_state.weather_history = []
+        st.session_state.messages = []
+        st.session_state.weather_context = []
+        st.session_state.weather_history = []
 
-    st.rerun()
+        st.rerun()
 
 # -----------------------------
 # Weather output schema
