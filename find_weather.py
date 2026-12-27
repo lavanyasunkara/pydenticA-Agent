@@ -1,7 +1,7 @@
 """
 🌦️ Weather Assistant
 - Streamlit UI
-- Pydantic-AI + Groq
+- Pydantic-AI + openAI
 - OpenWeatherMap API
 - Secrets loaded from .env
 """
@@ -14,17 +14,17 @@ from dotenv import load_dotenv
 
 load_dotenv()  # loads .env into os.environ
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY")
 
 if not GROQ_API_KEY:
-    raise RuntimeError("❌ GROQ_API_KEY not found in .env")
+    raise RuntimeError("❌ OPENAI_API_KEY not found in .env")
 
 if not OPENWEATHER_API_KEY:
     raise RuntimeError("❌ OPENWEATHER_API_KEY not found in .env")
 
 # Ensure Groq libraries can auto-detect the key
-os.environ["GROQ_API_KEY"] = GROQ_API_KEY
+os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
 
 
 # -----------------------------
@@ -47,7 +47,7 @@ st.set_page_config(
 )
 
 st.title("🌦️ Weather Assistant")
-st.caption("Ask about the weather in any city — powered by Groq + OpenWeatherMap")
+st.caption("Ask about the weather in any city — powered by OPENAI + OpenWeatherMap")
 
 
 # -----------------------------
@@ -59,7 +59,7 @@ with st.sidebar:
 
     st.markdown("---")
     st.subheader("🔐 Keys loaded")
-    st.success("GROQ_API_KEY loaded")
+    st.success("OPENAI_API_KEY loaded")
     st.success("OPENWEATHER_API_KEY loaded")
 
     if st.button("🧹 Clear chat"):
