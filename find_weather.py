@@ -17,7 +17,7 @@ load_dotenv()  # loads .env into os.environ
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY")
 
-if not GROQ_API_KEY:
+if not OPENAI_API_KEY:
     raise RuntimeError("❌ OPENAI_API_KEY not found in .env")
 
 if not OPENWEATHER_API_KEY:
