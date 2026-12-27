@@ -260,8 +260,8 @@ def get_weather_forecast(
 
         raise ValueError(
             f"Could not retrieve weather for '{city}'. "
-            "Please check the city name or 
-            try again later."
+            """Please check the city name or 
+            try again later."""
         )
 
     return WeatherForecast(
